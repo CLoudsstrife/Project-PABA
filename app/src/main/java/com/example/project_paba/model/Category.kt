@@ -1,4 +1,5 @@
-package com.example.project_paba
+package com.example.project_paba.model
+
 
 import java.util.UUID
 

@@ -1,15 +1,16 @@
-package com.example.financeapp.ui
+package com.example.project_paba.ui
+
 
 import android.os.Bundle
 import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.example.financeapp.R
-import com.example.financeapp.model.Category
-import com.example.financeapp.model.Transaction
-import com.example.financeapp.model.TransactionType
-import com.example.financeapp.storage.PreferenceHelper
+import com.example.project_paba.R
+import com.example.project_paba.model.Category
+import com.example.project_paba.model.Transaction
+import com.example.project_paba.model.TransactionType
+import com.example.project_paba.storage.PreferenceHelper
 
 class TransactionFormActivity : AppCompatActivity() {
 
@@ -114,7 +115,7 @@ class TransactionFormActivity : AppCompatActivity() {
                 categoryId = selectedCategory.id,
                 categoryName = selectedCategory.name,
                 type = transactionType,
-                date = oldTransaction?.date ?: System.currentTimeMillis()
+                date = oldTransaction?.date ?: java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
             )
             prefHelper.updateTransaction(updated)
             Toast.makeText(this, "Data berhasil diubah", Toast.LENGTH_SHORT).show()
