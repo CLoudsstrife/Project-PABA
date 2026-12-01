@@ -1,13 +1,18 @@
-package com.example.financeapp.model
+package com.example.project_paba.model
 
-import java.util.UUID
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+enum class TransactionType {
+    INCOME, EXPENSE
+}
 
 data class Transaction(
-    val id: String = UUID.randomUUID().toString(),
-    val amount: Double,
-    val note: String,
-    val categoryId: String,
-    val categoryName: String,
+    val id: String = System.currentTimeMillis().toString(),
     val type: TransactionType,
-    val date: Long = System.currentTimeMillis() // Timestamp untuk sorting & filter bulan
+    val amount: Double,
+    val categoryName: String,
+    val note: String,
+    val date: String = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
 )
